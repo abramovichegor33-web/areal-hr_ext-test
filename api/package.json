@@ -8,7 +8,8 @@
     "start:dev": "nest start --watch",
     "migrate": "node-pg-migrate -m migrations --envPath ../.env",
     "migrate:up": "npm run migrate -- up",
-    "migrate:down": "npm run migrate -- down"
+    "migrate:down": "npm run migrate -- down",
+    "test:smoke": "node scripts/smoke-test.js"
   },
   "dependencies": {
     "@nestjs/common": "^10.4.0",
