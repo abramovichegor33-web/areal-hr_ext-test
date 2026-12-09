@@ -5,7 +5,7 @@
 ## Инструменты
 
 - ОС: macOS, Docker Desktop
-- IDE: WebStorm
+- IDE: Visual Studio Code
 - PostgreSQL 17 в Docker-контейнере
 - Backend: Node.js 22, NestJS 10
 - Frontend: Vue 3.5, Quasar, Vite
@@ -37,4 +37,21 @@ docs/         документация и схема БД
 - сканов паспорта у сотрудника может быть несколько, поэтому они лежат в отдельной таблице `files`;
 - пароли в `users` хранятся как хеш Argon2id.
 
+## Git
 
+Основные команды:
+
+- `git clone <url>` скачать репозиторий
+- `git status` посмотреть, что изменилось
+- `git add <файл>` добавить файл в будущий коммит
+- `git commit -m "текст"` сохранить изменения
+- `git push` отправить коммиты на GitHub
+- `git pull` забрать изменения с GitHub
+- `git log --oneline` история коммитов
+- `git diff` что именно изменено
+- `git branch` список веток
+- `git checkout -b <имя>` создать ветку и перейти на неё
+- `git merge <ветка>` влить ветку в текущую
+- `git restore <файл>` отменить правки в файле
+
+В VS Code то же самое делается во вкладке Source Control (Cmd+Shift+G): там можно выбрать файлы, написать сообщение, нажать Commit и отправить коммиты кнопкой Sync Changes.
