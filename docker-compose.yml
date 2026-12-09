@@ -1,1 +1,18 @@
-# Docker Compose будет подготовлен на 7-8 неделях
+# Пока здесь только база данных для разработки.
+# Контейнеры для api и app добавим на 7-8 неделях.
+services:
+  db:
+    image: postgres:17
+    container_name: hr-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
