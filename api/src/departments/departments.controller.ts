@@ -10,12 +10,9 @@ export class DepartmentsController {
   @Get()
   findAll(
     @Query('includeDeleted') includeDeleted?: string,
-    @Query('organizationId') organizationId?: string,
+    @Query('organizationId', new ParseIntPipe({ optional: true })) organizationId?: number,
   ) {
-    return this.service.findAll(
-      includeDeleted === 'true',
-      organizationId ? Number(organizationId) : undefined,
-    );
+    return this.service.findAll(includeDeleted === 'true', organizationId);
   }
 
   @Get(':id')

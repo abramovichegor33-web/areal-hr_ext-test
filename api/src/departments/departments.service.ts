@@ -54,8 +54,8 @@ export class DepartmentsService {
     const current = await this.getActive(id);
     await this.checkRelations(dto, id);
 
-    // Нельзя перенести отдел в другую организацию, пока в нём есть вложенные отделы
-    if (current.organization_id !== dto.organization_id && (await this.hasActiveChildren(id))) {
+    // Нельзя перенести отдел в другую организацию, пока на него ссылаются дочерние отделы
+    if (current.organization_id !== dto.organization_id && (await this.hasAnyChildren(id))) {
       throw new ConflictException('Нельзя сменить организацию: у отдела есть вложенные отделы');
     }
 
@@ -90,6 +90,14 @@ export class DepartmentsService {
   private async hasActiveChildren(id: number) {
     const { rows } = await this.pool.query(
       'SELECT 1 FROM departments WHERE parent_id = $1 AND deleted_at IS NULL LIMIT 1',
+      [id],
+    );
+    return rows.length > 0;
+  }
+
+  private async hasAnyChildren(id: number) {
+    const { rows } = await this.pool.query(
+      'SELECT 1 FROM departments WHERE parent_id = $1 LIMIT 1',
       [id],
     );
     return rows.length > 0;

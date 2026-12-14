@@ -122,6 +122,9 @@ async function main() {
   r = await call('GET', `/departments?organizationId=${org.id}`);
   check('фильтр по организации', r.status === 200 && r.data.length === 3);
 
+  r = await call('GET', '/departments?organizationId=abc');
+  check('некорректный organizationId: 400', r.status === 400);
+
   console.log('Удаление с зависимостями');
   r = await call('DELETE', `/departments/${root.id}`);
   check('отдел с вложенными удалить нельзя: 409', r.status === 409);
