@@ -24,7 +24,3 @@ Thumbs.db
 
 # Загруженные файлы
 api/uploads/
-
-# Сборки
-api/dist/
-app/dist/
